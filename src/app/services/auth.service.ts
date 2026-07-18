@@ -39,6 +39,14 @@ export class AuthService {
       return { success: false, message: 'Todos los campos son obligatorios.' };
     }
 
+    username = username.trim();
+    email = email.trim();
+    password = password.trim();
+
+    if (username.length === 0 || password.length === 0) {
+      return { success: false, message: 'Los campos no pueden contener solo espacios.' };
+    }
+
     const usersStr = localStorage.getItem(this.USER_KEY);
     let users: any[] = [];
     if (usersStr) {

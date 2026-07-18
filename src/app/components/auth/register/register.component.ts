@@ -34,11 +34,18 @@ export class RegisterComponent {
     private router: Router
   ) {
     this.registerForm = this.fb.group({
-      username: ['', [Validators.required, Validators.minLength(3)]],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      username: ['', [Validators.required, Validators.minLength(3), this.noSpacesOnlyValidator]],
+      email: ['', [Validators.required, Validators.minLength(10), Validators.pattern(/.*@gmail\.com$/)]],
+      password: ['', [Validators.required, Validators.minLength(6), this.noSpacesOnlyValidator]],
       confirmPassword: ['', Validators.required]
     }, { validators: this.passwordMatchValidator });
+  }
+
+  private noSpacesOnlyValidator(control: any) {
+    if (control.value && control.value.trim().length === 0) {
+      return { spacesOnly: true };
+    }
+    return null;
   }
 
   private passwordMatchValidator(g: FormGroup) {

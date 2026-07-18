@@ -95,6 +95,7 @@
         <div *ngIf="submitted() && f['username'].errors" class="form-error">
           <span *ngIf="f['username'].errors['required']">El usuario es requerido.</span>
           <span *ngIf="f['username'].errors['minlength']">Mínimo 3 caracteres.</span>
+          <span *ngIf="f['username'].errors['spacesOnly']">No puede contener solo espacios.</span>
         </div>
       </div>
 
@@ -107,13 +108,14 @@
             id="email" 
             formControlName="email" 
             class="form-input" 
-            placeholder="correo@ejemplo.com"
+            placeholder="correo@gmail.com"
             [class.is-invalid]="submitted() && f['email'].errors"
           />
         </div>
         <div *ngIf="submitted() && f['email'].errors" class="form-error">
           <span *ngIf="f['email'].errors['required']">El correo es requerido.</span>
-          <span *ngIf="f['email'].errors['email']">Debe ingresar un correo válido.</span>
+          <span *ngIf="f['email'].errors['minlength']">Mínimo 10 caracteres.</span>
+          <span *ngIf="f['email'].errors['pattern']">Debe ser un correo @gmail.com.</span>
         </div>
       </div>
 
@@ -133,6 +135,7 @@
         <div *ngIf="submitted() && f['password'].errors" class="form-error">
           <span *ngIf="f['password'].errors['required']">La contraseña es requerida.</span>
           <span *ngIf="f['password'].errors['minlength']">Mínimo 6 caracteres.</span>
+          <span *ngIf="f['password'].errors['spacesOnly']">No puede contener solo espacios.</span>
         </div>
       </div>
 

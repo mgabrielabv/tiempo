@@ -1429,7 +1429,7 @@ import { AuthService } from '../services/auth.service';
 
         <div class="auth-footer">
           ¿No tienes una cuenta? 
-          <a routerLink="/register" class="link-interactive">Regístrate gratis</a>
+          <a routerLink="/register" class="link-interactive">Regístrate</a>
         </div>
       </div>
     </div>
