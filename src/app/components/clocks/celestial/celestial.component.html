@@ -31,6 +31,19 @@
       <path d="M 0,200 L 0,170 Q 50,150 100,175 T 200,165 T 300,180 L 300,200 Z" fill="#0d1527" />
       <path d="M 0,200 L 0,185 Q 80,175 130,190 T 260,180 T 300,195 L 300,200 Z" fill="#060b13" />
 
+      <g [attr.transform]="'translate(' + ponyX + ', ' + ponyY + ') scale(2)'">
+        <g *ngIf="!isNight" fill="#ffffff" opacity="0.9">
+          <path d="M 4,0 L 3,-12 L 0,-18 L 2,-22 L 5,-24 L 8,-22 L 10,-18 L 12,-20 L 14,-18 L 12,-14 L 14,-10 L 16,-12 L 18,-10 L 16,-6 L 18,-2 L 18,0
+                   L 20,0 L 22,8 L 20,8 L 18,2 L 16,8 L 14,8 L 16,2 L 14,0 L 10,0 L 8,8 L 6,8 L 8,2 L 6,0 Z" />
+          <circle cx="4" cy="-19" r="1" fill="#0d1527" />
+        </g>
+        <g *ngIf="isNight" fill="#111111" opacity="0.75">
+          <path d="M 4,0 L 3,-12 L 0,-18 L 2,-22 L 5,-24 L 8,-22 L 10,-18 L 12,-20 L 14,-18 L 12,-14 L 14,-10 L 16,-12 L 18,-10 L 16,-6 L 18,-2 L 18,0
+                   L 20,0 L 22,8 L 20,8 L 18,2 L 16,8 L 14,8 L 16,2 L 14,0 L 10,0 L 8,8 L 6,8 L 8,2 L 6,0 Z" />
+          <circle cx="4" cy="-19" r="1" fill="#f0e880" opacity="0.6" />
+        </g>
+      </g>
+
       <defs>
         <radialGradient id="sun-grad" cx="40%" cy="40%" r="60%">
           <stop offset="0%" stop-color="#fffbeb" />

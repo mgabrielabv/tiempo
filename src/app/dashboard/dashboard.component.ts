@@ -57,14 +57,14 @@ export class DashboardComponent {
   clockOptions = [
     { value: 'hourglass', label: 'Reloj de Arena', icon: '◈' },
     { value: 'candle', label: 'Vela', icon: '◉' },
-    { value: 'celestial', label: 'Cielo', icon: '☉' },
+    { value: 'celestial', label: 'My little pony', icon: '☉' },
     { value: 'firefly-window', label: 'Torre de rapunzel', icon: '✦' },
     { value: 'seasonal-tree', label: ' Árbol de las Estaciones', icon: '❦' },
     { value: 'water', label: ' Agua', icon: '≈' },
     { value: 'labyrinth', label: 'PACMAN', icon: '⌘' },
     { value: 'lantern-lake', label: 'El Lago de Linternas', icon: '☽' },
     { value: 'railway-clock', label: 'Tren', icon: '♨' },
-    { value: 'solar-system', label: 'El Sistema Solar', icon: '☀' },
+    { value: 'solar-system', label: 'Wall-E', icon: '☀' },
     { value: 'frost-clock', label: 'Nieve', icon: '❄' }
   ];
 

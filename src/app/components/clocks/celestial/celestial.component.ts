@@ -25,6 +25,9 @@ export class CelestialComponent implements OnChanges {
   cloud1Path = '';
   cloud2Path = '';
 
+  ponyX = 80;
+  ponyY = 185;
+
   stars: Array<{ x: number; y: number; r: number; delay: string }> = [];
 
   constructor() {
@@ -115,7 +118,10 @@ export class CelestialComponent implements OnChanges {
     `;
 
     const decHour = hour + min / 60 + sec / 3600;
-    
+
+    const ponyProgress = ((hour * 60 + min) % 1440) / 1440;
+    this.ponyX = 40 + ponyProgress * 220;
+
     if (decHour >= 5 && decHour < 7) {
       const t = (decHour - 5) / 2;
       this.skyGradient = `linear-gradient(to bottom, 
