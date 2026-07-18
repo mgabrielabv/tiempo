@@ -1,0 +1,47 @@
+.
+├── angular.json
+├── estructura.txt
+├── package.json
+├── package-lock.json
+├── proyecto-completo.txt
+├── public
+│   └── favicon.ico
+├── README.md
+├── src
+│   ├── app
+│   │   ├── app.config.ts
+│   │   ├── app.css
+│   │   ├── app.html
+│   │   ├── app.routes.ts
+│   │   ├── app.spec.ts
+│   │   ├── app.ts
+│   │   ├── components
+│   │   │   └── clocks
+│   │   │       ├── candle.component.ts
+│   │   │       ├── celestial.component.ts
+│   │   │       ├── digital-flow.component.ts
+│   │   │       ├── hourglass.component.ts
+│   │   │       ├── labyrinth.component.ts
+│   │   │       ├── orbital-rings.component.ts
+│   │   │       ├── pendulum.component.ts
+│   │   │       ├── progress-bar.component.ts
+│   │   │       ├── seasonal-tree.component.ts
+│   │   │       ├── solar-flower.component.ts
+│   │   │       └── water.component.ts
+│   │   ├── guards
+│   │   │   └── auth.guard.ts
+│   │   ├── pages
+│   │   │   ├── dashboard.component.ts
+│   │   │   ├── login.component.ts
+│   │   │   └── register.component.ts
+│   │   └── services
+│   │       ├── auth.service.ts
+│   │       └── time.service.ts
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.css
+├── tsconfig.app.json
+├── tsconfig.json
+└── tsconfig.spec.json
+
+9 directories, 36 files

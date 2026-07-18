@@ -1,0 +1,52 @@
+<div class="clock-card">
+  <div class="water-container">
+    <svg viewBox="0 0 200 300" width="200" height="300" class="water-svg">
+      <path d="M 85,15 L 115,15 L 115,25 Q 115,35 105,35 L 95,35 Q 85,35 85,25 Z" fill="#6b7280" />
+      <rect x="96" y="32" width="8" height="8" fill="#4b5563" />
+
+      <circle *ngIf="isDropping" [attr.cx]="100" [attr.cy]="dropletY" r="4.5" fill="#38bdf8" />
+
+      <path d="M 40,80 L 40,260 C 40,270 50,280 60,280 L 140,280 C 150,280 160,270 160,260 L 160,80" 
+            fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="5" />
+      
+      <g stroke="rgba(255,255,255,0.1)" stroke-width="1.5">
+        <line x1="32" y1="95" x2="42" y2="95" /> <text x="25" y="98" fill="var(--text-muted)" font-size="8" text-anchor="end">45m</text>
+        <line x1="32" y1="170" x2="42" y2="170" /> <text x="25" y="173" fill="var(--text-muted)" font-size="8" text-anchor="end">30m</text>
+        <line x1="32" y1="245" x2="42" y2="245" /> <text x="25" y="248" fill="var(--text-muted)" font-size="8" text-anchor="end">15m</text>
+      </g>
+
+      <path [attr.d]="waterBodyPath" fill="url(#water-grad)" opacity="0.8" />
+      
+      <ellipse *ngIf="showRipple" cx="100" [attr.cy]="waterSurfaceY" [attr.rx]="rippleR" [attr.ry]="rippleR / 4" 
+               fill="none" stroke="var(--color-cyan)" [attr.stroke-width]="3 * (1 - rippleProgress)" opacity="0.6" />
+
+      <g>
+        <g *ngFor="let bubble of floaters; let i = index">
+          <g *ngIf="i < currentHour" [attr.transform]="'translate(' + getBubbleX(i) + ',' + (waterSurfaceY + getBubbleBob(i)) + ')'" class="bubble-group">
+            <circle cx="0" cy="0" r="7" fill="url(#bubble-grad)" stroke="rgba(255,255,255,0.3)" stroke-width="1" />
+            <circle cx="-2" cy="-2" r="2" fill="white" opacity="0.6" />
+          </g>
+        </g>
+      </g>
+
+      <defs>
+        <linearGradient id="water-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="100%" stop-color="#0369a1" />
+        </linearGradient>
+
+        <radialGradient id="bubble-grad" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9" />
+          <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#0284c7" stop-opacity="0.3" />
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="time-readout">
+    <span class="segment">{{ currentHour | number:'2.0-0' }}h</span> : 
+    <span class="segment">{{ currentMinute | number:'2.0-0' }}m</span> : 
+    <span class="segment">{{ currentSecond | number:'2.0-0' }}s</span>
+  </div>
+</div>

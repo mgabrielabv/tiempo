@@ -1,0 +1,69 @@
+.solar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+}
+
+.solar-svg {
+  display: block;
+  width: 400px;
+  height: 400px;
+}
+
+.star-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: var(--base-op, 0.5); }
+  50% { opacity: 0.1; }
+}
+
+.nebula-drift {
+  animation: nebulaMove 20s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaMove {
+  0% { transform: translateX(0) translateY(0); }
+  100% { transform: translateX(5px) translateY(3px); }
+}
+
+.orbit-glow {
+  animation: orbitPulse 8s ease-in-out infinite;
+}
+
+@keyframes orbitPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.sun-particle {
+  animation: particleFade 3s ease-in-out infinite;
+}
+
+@keyframes particleFade {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+.time-readout {
+  margin-top: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  font-family: monospace;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.segment {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}

@@ -1,0 +1,160 @@
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+<div class="clock-card">
+  <div class="labyrinth-wrapper">
+    <div class="scanlines"></div>
+
+    <div class="game-header">
+      <div class="score-display">
+        <span class="score-label">SCORE</span>
+        <span class="score-value">{{ score }}</span>
+      </div>
+      <div class="time-display-header">
+        <span>{{ currentHour | number:'2.0-0' }}</span>
+        <span class="sep">:</span>
+        <span>{{ currentMinute | number:'2.0-0' }}</span>
+        <span class="sep">:</span>
+        <span class="sec">{{ currentSecond | number:'2.0-0' }}</span>
+      </div>
+    </div>
+
+    <div class="labyrinth-container">
+      <div class="next-hour-overlay" *ngIf="showNextHour">
+        <span class="next-hour-text">{{ nextHourText }}</span>
+      </div>
+
+      <div class="next-minute-overlay" *ngIf="showNextMinute">
+        <span class="next-minute-text">{{ nextMinuteText }}</span>
+      </div>
+
+      <svg [attr.viewBox]="'0 0 ' + (gridSize * cellSize + offsetX * 2) + ' ' + (gridSize * cellSize + offsetY * 2)"
+           class="labyrinth-svg">
+        <defs>
+          <filter id="wall-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="ghost-glow-red" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#ff0000" flood-opacity="0.5" />
+          </filter>
+          <filter id="ghost-glow-pink" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#ffb8ff" flood-opacity="0.5" />
+          </filter>
+          <filter id="ghost-glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#00ffff" flood-opacity="0.5" />
+          </filter>
+          <filter id="ghost-glow-orange" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#ffb851" flood-opacity="0.5" />
+          </filter>
+          <filter id="ghost-glow-scared" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#4a6af0" flood-opacity="0.5" />
+          </filter>
+
+          <filter id="pac-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ffd700" flood-opacity="0.6" />
+          </filter>
+
+          <filter id="power-glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <rect [attr.x]="offsetX" [attr.y]="offsetY" 
+              [attr.width]="gridSize * cellSize" [attr.height]="gridSize * cellSize" 
+              fill="#06060f" />
+
+        <g *ngFor="let rowIndex of getGridIndices()">
+          <g *ngFor="let colIndex of getGridIndices()">
+            <rect *ngIf="isWall(colIndex, rowIndex)"
+                  [attr.x]="getCellX(colIndex)" [attr.y]="getCellY(rowIndex)"
+                  [attr.width]="cellSize" [attr.height]="cellSize"
+                  fill="#0e1640" stroke="rgba(60,100,255,0.35)" stroke-width="1"
+                  filter="url(#wall-glow)" />
+          </g>
+        </g>
+
+        <g *ngFor="let rowIndex of getGridIndices()">
+          <g *ngFor="let colIndex of getGridIndices()">
+            <circle *ngIf="!isWall(colIndex, rowIndex) && !isGhostHouse(colIndex, rowIndex) && pellets[rowIndex] && pellets[rowIndex][colIndex]"
+                    [attr.cx]="getCellX(colIndex) + cellSize / 2"
+                    [attr.cy]="getCellY(rowIndex) + cellSize / 2"
+                    r="2.5" fill="#ffd700" class="pellet-pulse" />
+          </g>
+        </g>
+
+        <g *ngFor="let pp of powerPellets">
+          <circle [attr.cx]="getCellX(pp.x) + cellSize / 2"
+                  [attr.cy]="getCellY(pp.y) + cellSize / 2"
+                  r="5" fill="#ffd700" filter="url(#power-glow)" class="power-pellet-pulse" />
+          <circle [attr.cx]="getCellX(pp.x) + cellSize / 2"
+                  [attr.cy]="getCellY(pp.y) + cellSize / 2"
+                  r="3" fill="#ffffff" opacity="0.4" class="power-pellet-inner" />
+        </g>
+
+        <g *ngFor="let ghost of ghosts | slice:0:getGhostCount()" class="ghost-float"
+           [style.animation-delay]="ghost.direction * 0.3 + 's'">
+          <g [attr.filter]="ghost.scared ? 'url(#ghost-glow-scared)' : 
+              ghost.color === '#ff0000' ? 'url(#ghost-glow-red)' :
+              ghost.color === '#ffb8ff' ? 'url(#ghost-glow-pink)' :
+              ghost.color === '#00ffff' ? 'url(#ghost-glow-cyan)' : 'url(#ghost-glow-orange)'">
+            <path [attr.d]="'M ' + (getCellX(ghost.x) + cellSize/2 - 6) + ',' + (getCellY(ghost.y) + cellSize/2 + 4) +
+                   ' L ' + (getCellX(ghost.x) + cellSize/2 - 6) + ',' + (getCellY(ghost.y) + cellSize/2 - 2) +
+                   ' Q ' + (getCellX(ghost.x) + cellSize/2 - 6) + ',' + (getCellY(ghost.y) + cellSize/2 - 8) + ' ' + (getCellX(ghost.x) + cellSize/2) + ',' + (getCellY(ghost.y) + cellSize/2 - 8) +
+                   ' Q ' + (getCellX(ghost.x) + cellSize/2 + 6) + ',' + (getCellY(ghost.y) + cellSize/2 - 8) + ' ' + (getCellX(ghost.x) + cellSize/2 + 6) + ',' + (getCellY(ghost.y) + cellSize/2 - 2) +
+                   ' L ' + (getCellX(ghost.x) + cellSize/2 + 6) + ',' + (getCellY(ghost.y) + cellSize/2 + 4) +
+                   ' L ' + (getCellX(ghost.x) + cellSize/2 + 4) + ',' + (getCellY(ghost.y) + cellSize/2 + 2) +
+                   ' L ' + (getCellX(ghost.x) + cellSize/2 + 2) + ',' + (getCellY(ghost.y) + cellSize/2 + 4) +
+                   ' L ' + (getCellX(ghost.x) + cellSize/2) + ',' + (getCellY(ghost.y) + cellSize/2 + 2) +
+                   ' L ' + (getCellX(ghost.x) + cellSize/2 - 2) + ',' + (getCellY(ghost.y) + cellSize/2 + 4) +
+                   ' L ' + (getCellX(ghost.x) + cellSize/2 - 4) + ',' + (getCellY(ghost.y) + cellSize/2 + 2) + ' Z'"
+                 [attr.fill]="ghost.scared ? '#4a6af0' : ghost.color" opacity="0.95" />
+            <circle [attr.cx]="getCellX(ghost.x) + cellSize / 2 - 2.5"
+                    [attr.cy]="getCellY(ghost.y) + cellSize / 2 - 3"
+                    r="2.2" fill="#ffffff" opacity="0.85" />
+            <circle [attr.cx]="getCellX(ghost.x) + cellSize / 2 + 2.5"
+                    [attr.cy]="getCellY(ghost.y) + cellSize / 2 - 3"
+                    r="2.2" fill="#ffffff" opacity="0.85" />
+            <circle [attr.cx]="getCellX(ghost.x) + cellSize / 2 - 2"
+                    [attr.cy]="getCellY(ghost.y) + cellSize / 2 - 3.3"
+                    r="1.1" fill="#1a1a3a" class="ghost-eye" />
+            <circle [attr.cx]="getCellX(ghost.x) + cellSize / 2 + 3"
+                    [attr.cy]="getCellY(ghost.y) + cellSize / 2 - 3.3"
+                    r="1.1" fill="#1a1a3a" class="ghost-eye" />
+          </g>
+        </g>
+
+        <g [attr.transform]="'translate(' + (getCellX(pacmanX) + cellSize / 2) + ',' + (getCellY(pacmanY) + cellSize / 2) + ')'"
+           filter="url(#pac-glow)">
+          <circle cx="-4" cy="0" r="5" fill="#ffd700" opacity="0.15" class="pac-trail" />
+          <circle cx="-7" cy="0" r="3" fill="#ffd700" opacity="0.08" class="pac-trail-2" />
+          <circle cx="0" cy="0" r="9" fill="#ffd700" />
+          <path [attr.d]="getPacmanPath()" fill="#06060f" />
+          <circle cx="-2" cy="-2" r="2" fill="#06060f" opacity="0.3" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="game-footer">
+      <div class="ghost-indicators">
+        <span class="ghost-label">GHOSTS</span>
+        <span *ngFor="let g of getGhostIndicators()" 
+              class="ghost-dot" 
+              [style.background]="g.color"
+              [style.box-shadow]="g.active ? '0 0 6px ' + g.color : 'none'"
+              [class.active]="g.active"></span>
+      </div>
+      <div class="hour-indicator">
+        <span class="hour-label">HOUR</span>
+        <span class="hour-value">{{ currentHour | number:'2.0-0' }}</span>
+      </div>
+    </div>
+  </div>
+</div>

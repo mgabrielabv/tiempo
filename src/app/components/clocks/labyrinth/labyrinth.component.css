@@ -1,0 +1,302 @@
+.clock-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  padding: 0;
+  background: transparent;
+}
+
+.labyrinth-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(6, 6, 18, 0.95);
+  border-radius: 20px;
+  padding: 1rem;
+  border: 1px solid rgba(60, 100, 255, 0.12);
+  overflow: hidden;
+}
+
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  opacity: 0.5;
+}
+
+.game-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(60, 100, 255, 0.1);
+}
+
+.score-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.score-label {
+  font-size: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: rgba(60, 180, 255, 0.4);
+  text-transform: uppercase;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.score-value {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #ffd700;
+  font-family: 'Press Start 2P', monospace;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.time-display-header {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: rgba(60, 180, 255, 0.6);
+  font-family: 'Press Start 2P', monospace;
+}
+
+.time-display-header .sep {
+  color: rgba(60, 180, 255, 0.2);
+}
+
+.time-display-header .sec {
+  color: rgba(60, 180, 255, 0.35);
+  font-size: 0.7rem;
+}
+
+.labyrinth-container {
+  position: relative;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+.labyrinth-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pellet-pulse {
+  animation: pelletPulse 2s ease-in-out infinite;
+}
+
+@keyframes pelletPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.power-pellet-pulse {
+  animation: powerPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes powerPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.power-pellet-inner {
+  animation: powerInnerPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes powerInnerPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+}
+
+.ghost-float {
+  animation: ghostFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+.ghost-eye {
+  animation: eyeShift 3s ease-in-out infinite;
+}
+
+@keyframes eyeShift {
+  0%, 40%, 100% { transform: translateX(0); }
+  50%, 90% { transform: translateX(1px); }
+}
+
+.pac-trail {
+  animation: trailFade 0.8s ease-out infinite;
+}
+
+@keyframes trailFade {
+  0% { opacity: 0.2; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+
+.pac-trail-2 {
+  animation: trailFade2 0.8s ease-out infinite 0.2s;
+}
+
+@keyframes trailFade2 {
+  0% { opacity: 0.12; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.4); }
+}
+
+.next-minute-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(6, 6, 18, 0.88);
+  padding: 0.5rem 1.2rem;
+  border-radius: 6px;
+  border: 1px solid rgba(60, 180, 255, 0.4);
+  animation: minuteFlash 0.8s ease-in-out forwards;
+  z-index: 15;
+}
+
+.next-minute-text {
+  font-size: 0.55rem;
+  font-weight: 400;
+  color: rgba(60, 180, 255, 0.8);
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(60, 180, 255, 0.3);
+}
+
+@keyframes minuteFlash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.02); }
+  70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+}
+
+.next-hour-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(6, 6, 18, 0.92);
+  padding: 1.2rem 2rem;
+  border-radius: 10px;
+  border: 2px solid #ffd700;
+  animation: hourFlash 2.5s ease-out forwards;
+  z-index: 16;
+}
+
+.next-hour-text {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #ffd700;
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+  animation: highScoreBlink 0.4s step-end infinite;
+}
+
+@keyframes hourFlash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  8% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  15% { transform: translate(-50%, -50%) scale(0.98); }
+  25% { transform: translate(-50%, -50%) scale(1.02); }
+  35% { transform: translate(-50%, -50%) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes highScoreBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.4; }
+}
+
+.game-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 0.5rem 0;
+  border-top: 1px solid rgba(60, 100, 255, 0.1);
+}
+
+.ghost-indicators {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ghost-label {
+  font-size: 0.45rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: rgba(60, 180, 255, 0.3);
+  text-transform: uppercase;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.ghost-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.15;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ghost-dot.active {
+  opacity: 0.9;
+  border-color: rgba(255, 255, 255, 0.1);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.hour-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hour-label {
+  font-size: 0.45rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: rgba(60, 180, 255, 0.3);
+  text-transform: uppercase;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.hour-value {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(60, 180, 255, 0.6);
+  font-family: 'Press Start 2P', monospace;
+}

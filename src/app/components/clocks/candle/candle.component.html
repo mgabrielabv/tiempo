@@ -1,0 +1,61 @@
+<div class="clock-card">
+  <div class="candle-container">
+    <svg viewBox="0 0 160 320" width="160" height="320" class="candle-svg">
+      <path d="M 30,290 L 130,290 L 120,310 L 40,310 Z" fill="#374151" />
+      <rect x="74" y="270" width="12" height="20" fill="#4b5563" />
+      <circle cx="80" cy="270" r="16" fill="none" stroke="#4b5563" stroke-width="4" />
+      
+      <ellipse cx="80" cy="265" [attr.rx]="waxPoolRadius" ry="8" fill="url(#wax-pool-grad)" />
+
+      <g>
+        <path [attr.d]="candleBodyPath" fill="url(#candle-grad)" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+        
+        <g *ngFor="let mark of marks">
+          <line *ngIf="mark.y < candleTopY" 
+                [attr.x1]="mark.x1" [attr.y1]="mark.y" 
+                [attr.x2]="mark.x2" [attr.y2]="mark.y" 
+                stroke="rgba(0, 0, 0, 0.25)" stroke-width="1.5" />
+          <text *ngIf="mark.y < candleTopY - 4" 
+                [attr.x]="mark.x1 - 14" [attr.y]="mark.y + 4" 
+                fill="var(--text-secondary)" font-size="9" text-anchor="end">
+            {{ mark.hour | number:'2.0-0' }}
+          </text>
+        </g>
+
+        <line x1="80" [attr.y1]="candleTopY" x2="80" [attr.y2]="candleTopY - 14" stroke="#111827" stroke-width="3" stroke-linecap="round" />
+        
+        <path [attr.d]="flamePath" fill="url(#flame-grad)" class="candle-flame" [attr.transform]="flameTransform" />
+        <circle cx="80" [attr.cy]="candleTopY - 25" [attr.r]="flameGlowRadius" fill="#fb923c" opacity="0.15" class="flame-glow" />
+
+        <circle *ngIf="isWaxDropping" [attr.cx]="dropletX" [attr.cy]="dropletY" r="3" fill="#fef08a" opacity="0.8" />
+      </g>
+      
+      <defs>
+        <linearGradient id="candle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fb7185" />
+          <stop offset="25%" stop-color="#f43f5e" />
+          <stop offset="75%" stop-color="#be123c" />
+          <stop offset="100%" stop-color="#881337" />
+        </linearGradient>
+        
+        <radialGradient id="flame-grad" cx="50%" cy="80%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="20%" stop-color="#fef08a" />
+          <stop offset="60%" stop-color="#f97316" />
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="wax-pool-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fecdd3" />
+          <stop offset="100%" stop-color="#be123c" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="time-readout">
+    <span class="segment">{{ currentHour | number:'2.0-0' }}h</span> : 
+    <span class="segment">{{ currentMinute | number:'2.0-0' }}m</span> : 
+    <span class="segment">{{ currentSecond | number:'2.0-0' }}s</span>
+  </div>
+</div>

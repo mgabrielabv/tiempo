@@ -1,0 +1,134 @@
+<div class="dashboard-container">
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon"></div>
+      <h1 class="brand-name">Time by Maria Bermudez</h1>
+    </div>
+    <div class="user-profile">
+      <div class="user-info">
+        <span class="user-label">Sesión activa</span>
+        <span class="user-name">&#64;{{ currentUser()?.username }}</span>
+      </div>
+      <button (click)="onLogout()" class="btn btn-secondary btn-logout">Cerrar Sesión</button>
+    </div>
+  </header>
+
+  <main class="grid-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2 class="section-title">Controles del Tiempo</h2>
+        <div class="header-line"></div>
+      </div>
+
+      <div class="control-group card-group">
+        <label class="form-label">Método de Visualización</label>
+        
+        <div class="custom-dropdown" [class.open]="isDropdownOpen()">
+          <div class="dropdown-trigger" (click)="toggleDropdown()" #triggerRef>
+            <span class="selected-option">
+              <span class="option-icon">{{ getClockIcon(selectedClock()) }}</span>
+              {{ getClockLabel(selectedClock()) }}
+            </span>
+            <span class="dropdown-arrow" [class.rotated]="isDropdownOpen()">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-group card-group">
+        <div class="play-state-indicator">
+          <div class="state-circle" [class.playing]="isPlaying()"></div>
+          <span class="status-text">{{ isPlaying() ? 'Reloj en Marcha' : 'Tiempo Congelado' }}</span>
+        </div>
+
+        <div class="button-row">
+          <button (click)="togglePlay()" class="btn btn-action" [class.btn-primary]="!isPlaying()" [class.btn-secondary]="isPlaying()">
+            <span class="btn-icon">{{ isPlaying() ? '▌▌' : '▶' }}</span>
+            {{ isPlaying() ? 'Pausar' : 'Reanudar' }}
+          </button>
+          <button (click)="resetToRealTime()" class="btn btn-secondary">
+            <span class="btn-icon">⟳</span>
+            Restablecer
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group card-group">
+        <div class="slider-info">
+          <span class="slider-label">Ajustar Hora del Día</span>
+          <span class="slider-time">{{ formattedTime() }}</span>
+        </div>
+        <div class="slider-track">
+          <input 
+            type="range" 
+            min="0" 
+            max="86399" 
+            [value]="sliderValue()" 
+            (input)="onSliderInput($event)"
+            (mousedown)="onSliderStart()"
+            (mouseup)="onSliderEnd()"
+            (touchstart)="onSliderStart()"
+            (touchend)="onSliderEnd()"
+            class="time-slider" 
+          />
+          <div class="slider-progress" [style.width.%]="(sliderValue() / 86399) * 100"></div>
+        </div>
+      </div>
+
+      <div class="control-group card-group">
+        <label class="form-label">Velocidad del Tiempo</label>
+        <div class="speed-buttons">
+          <button 
+            *ngFor="let mult of speeds" 
+            (click)="setSpeed(mult)" 
+            class="btn btn-speed" 
+            [class.active]="speedMultiplier() === mult">
+            {{ mult }}×
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="calendar-panel card-group">
+        <div class="calendar-header">Fecha Simulada</div>
+        <div class="calendar-date">{{ formattedDate() }}</div>
+        <div class="calendar-year">Año {{ simulatedTime().getFullYear() }}</div>
+        <div class="calendar-decoration"></div>
+      </div>
+    </aside>
+
+    <section class="showcase-area">
+      <div class="visualizer-wrapper" [ngSwitch]="selectedClock()">
+        <app-hourglass *ngSwitchCase="'hourglass'" [time]="simulatedTime()"></app-hourglass>
+        <app-candle *ngSwitchCase="'candle'" [time]="simulatedTime()"></app-candle>
+        <app-celestial *ngSwitchCase="'celestial'" [time]="simulatedTime()"></app-celestial>
+        <app-firefly-window *ngSwitchCase="'firefly-window'" [time]="simulatedTime()"></app-firefly-window>
+        <app-seasonal-tree *ngSwitchCase="'seasonal-tree'" [time]="simulatedTime()"></app-seasonal-tree>
+        <app-water *ngSwitchCase="'water'" [time]="simulatedTime()"></app-water>
+        <app-labyrinth *ngSwitchCase="'labyrinth'" [time]="simulatedTime()"></app-labyrinth>
+        <app-lantern-lake *ngSwitchCase="'lantern-lake'" [time]="simulatedTime()"></app-lantern-lake>
+        <app-railway-clock *ngSwitchCase="'railway-clock'" [time]="simulatedTime()"></app-railway-clock>
+        <app-solar-system *ngSwitchCase="'solar-system'" [time]="simulatedTime()"></app-solar-system>
+        <app-frost-clock *ngSwitchCase="'frost-clock'" [time]="simulatedTime()"></app-frost-clock>
+      </div>
+      
+      <div class="showcase-corner corner-tl"></div>
+      <div class="showcase-corner corner-tr"></div>
+      <div class="showcase-corner corner-bl"></div>
+      <div class="showcase-corner corner-br"></div>
+    </section>
+  </main>
+</div>
+
+<div class="floating-dropdown" *ngIf="isDropdownOpen()" [style.top]="dropdownTop" [style.left]="dropdownLeft" [style.width]="dropdownWidth">
+  <div class="dropdown-item" 
+    *ngFor="let clock of clockOptions" 
+    [class.active]="selectedClock() === clock.value"
+    (click)="selectClock(clock.value)">
+    <span class="option-icon">{{ clock.icon }}</span>
+    <span class="option-label">{{ clock.label }}</span>
+    <span class="option-check" *ngIf="selectedClock() === clock.value">✦</span>
+  </div>
+</div>

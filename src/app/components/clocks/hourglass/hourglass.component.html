@@ -1,0 +1,128 @@
+<div class="clock-card">
+  <div class="hourglass-wrapper">
+    <svg viewBox="0 0 240 340" class="hourglass-svg">
+      <defs>
+        <linearGradient id="hg-sand-top" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#E7C79A" />
+          <stop offset="100%" stop-color="#D8AF7E" />
+        </linearGradient>
+
+        <linearGradient id="hg-sand-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#D8AF7E" />
+          <stop offset="100%" stop-color="#C9996A" />
+        </linearGradient>
+
+        <linearGradient id="hg-stream" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E7C79A" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#D8AF7E" stop-opacity="0.25" />
+        </linearGradient>
+
+        <linearGradient id="hg-glass" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.09)" />
+          <stop offset="35%" stop-color="rgba(255,255,255,0.02)" />
+          <stop offset="65%" stop-color="rgba(255,255,255,0.01)" />
+          <stop offset="100%" stop-color="rgba(255,255,255,0.06)" />
+        </linearGradient>
+
+        <linearGradient id="hg-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7A6548" />
+          <stop offset="25%" stop-color="#A08B6D" />
+          <stop offset="55%" stop-color="#C4A882" />
+          <stop offset="80%" stop-color="#A08B6D" />
+          <stop offset="100%" stop-color="#7A6548" />
+        </linearGradient>
+
+        <linearGradient id="hg-column" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#6B5840" />
+          <stop offset="40%" stop-color="#9A8568" />
+          <stop offset="60%" stop-color="#B8A080" />
+          <stop offset="100%" stop-color="#6B5840" />
+        </linearGradient>
+
+        <filter id="hg-shadow" x="-15%" y="-5%" width="130%" height="120%">
+          <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#5a4a30" flood-opacity="0.12" />
+        </filter>
+
+        <filter id="hg-sand-bloom" x="-8%" y="-8%" width="116%" height="116%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <filter id="hg-glass-edge" x="-5%" y="-5%" width="110%" height="110%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="blur" />
+          <feOffset in="blur" dx="0" dy="0" result="offsetBlur" />
+          <feComposite in="SourceGraphic" in2="offsetBlur" operator="over" />
+        </filter>
+
+        <clipPath id="hg-top-clip">
+          <path d="M 64,36 C 50,72 50,125 113,166 L 127,166 C 190,125 190,72 176,36 Z" />
+        </clipPath>
+
+        <clipPath id="hg-bottom-clip">
+          <path d="M 64,304 C 50,268 50,215 113,174 L 127,174 C 190,215 190,268 176,304 Z" />
+        </clipPath>
+      </defs>
+
+      <ellipse cx="120" cy="332" rx="58" ry="5" fill="rgba(90,74,48,0.07)" />
+
+      <rect x="48" y="28" width="6" height="276" rx="3" fill="url(#hg-column)" />
+      <rect x="73" y="28" width="5" height="276" rx="2.5" fill="url(#hg-column)" opacity="0.75" />
+      <rect x="162" y="28" width="5" height="276" rx="2.5" fill="url(#hg-column)" opacity="0.75" />
+      <rect x="186" y="28" width="6" height="276" rx="3" fill="url(#hg-column)" />
+
+      <rect x="44" y="14" width="152" height="20" rx="7" fill="url(#hg-cap)" filter="url(#hg-shadow)" />
+      <rect x="50" y="16" width="140" height="6" rx="3" fill="rgba(255,255,255,0.07)" />
+
+      <rect x="44" y="306" width="152" height="20" rx="7" fill="url(#hg-cap)" filter="url(#hg-shadow)" />
+      <rect x="50" y="318" width="140" height="6" rx="3" fill="rgba(255,255,255,0.05)" />
+
+      <path d="M 62,34 C 46,72 46,128 113,168 L 127,168 C 194,128 194,72 178,34 Z"
+            fill="url(#hg-glass)" stroke="rgba(255,255,255,0.1)" stroke-width="0.7" />
+      <path d="M 62,306 C 46,268 46,212 113,172 L 127,172 C 194,212 194,268 178,306 Z"
+            fill="url(#hg-glass)" stroke="rgba(255,255,255,0.08)" stroke-width="0.7" />
+
+      <g clip-path="url(#hg-top-clip)">
+        <rect x="46" [attr.y]="topSandY" width="148" height="140" fill="url(#hg-sand-top)" opacity="0.93" filter="url(#hg-sand-bloom)" />
+      </g>
+
+      <g clip-path="url(#hg-bottom-clip)">
+        <rect x="46" width="148" height="130" [attr.y]="bottomSandY" fill="url(#hg-sand-bottom)" opacity="0.93" filter="url(#hg-sand-bloom)" />
+        <path [attr.d]="dunePath" fill="url(#hg-sand-bottom)" opacity="0.93" />
+      </g>
+
+      <line *ngIf="isFlowing" x1="120" y1="170" x2="120" [attr.y2]="bottomSandY + 2"
+            stroke="url(#hg-stream)" stroke-width="1.5" stroke-linecap="round" class="sand-stream" />
+
+      <g *ngIf="isFlowing">
+        <circle *ngFor="let grain of fallingGrains"
+                [attr.cx]="grain.x" [attr.cy]="grain.y"
+                [attr.r]="grain.r" fill="#E7C79A" opacity="0.65"
+                class="sand-grain"
+                [style.animation-delay]="grain.delay + 's'"
+                [style.animation-duration]="grain.duration + 's'" />
+      </g>
+
+      <path d="M 72,52 C 62,85 62,130 110,163"
+            fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="2" stroke-linecap="round" class="glass-highlight" />
+      <path d="M 168,52 C 178,85 178,130 130,163"
+            fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-linecap="round" class="glass-highlight" />
+
+      <path d="M 72,288 C 62,255 62,210 110,177"
+            fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.8" stroke-linecap="round" class="glass-highlight" />
+      <path d="M 168,288 C 178,255 178,210 130,177"
+            fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.8" stroke-linecap="round" class="glass-highlight" />
+
+      <ellipse cx="120" cy="35" rx="54" ry="2.5" fill="rgba(255,255,255,0.06)" class="glass-highlight" />
+      <ellipse cx="120" cy="305" rx="54" ry="2" fill="rgba(255,255,255,0.04)" class="glass-highlight" />
+    </svg>
+  </div>
+
+  <div class="time-readout">
+    <span class="segment">{{ currentHour | number:'2.0-0' }}h</span> : 
+    <span class="segment">{{ currentMinute | number:'2.0-0' }}m</span> : 
+    <span class="segment">{{ currentSecond | number:'2.0-0' }}s</span>
+  </div>
+</div>

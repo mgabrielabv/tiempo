@@ -1,0 +1,104 @@
+<div class="solar-container">
+  <svg viewBox="0 0 400 400" class="solar-svg">
+    <defs>
+      <radialGradient id="space-bg" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#1a0e0a" />
+        <stop offset="100%" stop-color="#0a0e1a" />
+      </radialGradient>
+
+      <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff4e0" stop-opacity="0.9" />
+        <stop offset="25%" stop-color="#ffcc44" stop-opacity="0.7" />
+        <stop offset="55%" stop-color="#ff8800" stop-opacity="0.35" />
+        <stop offset="100%" stop-color="#ff4400" stop-opacity="0" />
+      </radialGradient>
+
+      <radialGradient id="sun-core" cx="45%" cy="42%" r="55%">
+        <stop offset="0%" stop-color="#fff8e8" />
+        <stop offset="40%" stop-color="#ffcc44" />
+        <stop offset="100%" stop-color="#ff7700" />
+      </radialGradient>
+
+      <radialGradient id="earth-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#4a9eff" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#4a9eff" stop-opacity="0" />
+      </radialGradient>
+
+      <radialGradient id="mars-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e07040" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#e07040" stop-opacity="0" />
+      </radialGradient>
+
+      <filter id="sun-blur" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="4" result="b" />
+        <feMerge>
+          <feMergeNode in="b" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <rect width="400" height="400" fill="url(#space-bg)" />
+
+    <g *ngFor="let n of nebulae">
+      <ellipse [attr.cx]="n.cx" [attr.cy]="n.cy" [attr.rx]="n.rx" [attr.ry]="n.ry"
+               [attr.fill]="n.color" [attr.opacity]="n.op" class="nebula-drift"
+               [style.animation-delay]="(n.cx * 0.01) + 's'" />
+    </g>
+
+    <g *ngFor="let s of stars">
+      <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="s.r"
+              fill="#ffffff" [attr.opacity]="s.op"
+              class="star-twinkle"
+              [style.animation-delay]="s.delay + 's'"
+              [style.animation-duration]="s.dur + 's'" />
+    </g>
+
+    <circle cx="200" cy="200" r="170" fill="none" stroke="rgba(255,200,100,0.15)" stroke-width="0.6" class="orbit-glow" />
+    <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(255,200,100,0.15)" stroke-width="0.6" class="orbit-glow" />
+    <circle cx="200" cy="200" r="70" fill="none" stroke="rgba(255,200,100,0.15)" stroke-width="0.6" class="orbit-glow" />
+
+    <g [attr.transform]="'translate(' + centerX + ',' + centerY + ') scale(' + sunScale + ')'">
+      <circle cx="0" cy="0" r="30" fill="url(#sun-glow)" filter="url(#sun-blur)" />
+      <circle cx="0" cy="0" r="14" fill="url(#sun-core)" />
+      <circle cx="-3" cy="-3" r="3" fill="#ffffff" opacity="0.25" />
+    </g>
+
+    <g *ngFor="let p of sunParticles">
+      <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="p.r"
+              fill="#ffcc44" [attr.opacity]="p.op"
+              class="sun-particle"
+              [style.animation-delay]="p.delay + 's'"
+              [style.animation-duration]="p.dur + 's'" />
+    </g>
+
+    <g>
+      <circle [attr.cx]="mercuryX" [attr.cy]="mercuryY" r="8" fill="#b4a090" opacity="0.15" />
+      <circle [attr.cx]="mercuryX" [attr.cy]="mercuryY" r="3" fill="#b4a090" />
+      <circle [attr.cx]="mercuryX - 0.8" [attr.cy]="mercuryY - 0.8" r="0.8" fill="#ffffff" opacity="0.2" />
+    </g>
+
+    <g>
+      <circle [attr.cx]="earthX" [attr.cy]="earthY" r="14" fill="url(#earth-glow)" />
+      <circle [attr.cx]="earthX" [attr.cy]="earthY" r="5" fill="#4a9eff" />
+      <circle [attr.cx]="earthX - 1" [attr.cy]="earthY - 1.2" r="1.5" fill="#6ab4ff" opacity="0.3" />
+      <circle [attr.cx]="earthX - 1.5" [attr.cy]="earthY + 1" r="0.8" fill="#2a7acc" opacity="0.2" />
+      <circle [attr.cx]="moonX" [attr.cy]="moonY" r="1.5" fill="#cccccc" />
+      <circle [attr.cx]="moonX - 0.3" [attr.cy]="moonY - 0.3" r="0.4" fill="#ffffff" opacity="0.3" />
+    </g>
+
+    <g>
+      <circle [attr.cx]="marsX" [attr.cy]="marsY" r="10" fill="url(#mars-glow)" />
+      <circle [attr.cx]="marsX" [attr.cy]="marsY" r="4" fill="#e07040" />
+      <circle [attr.cx]="marsX - 0.8" [attr.cy]="marsY - 0.8" r="1" fill="#f09060" opacity="0.25" />
+      <circle cx="0" cy="0" r="0.6" fill="#c05030" opacity="0.15"
+              [attr.transform]="'translate(' + (marsX + 1.5) + ',' + (marsY + 0.5) + ')'" />
+    </g>
+  </svg>
+
+  <div class="time-readout">
+    <span class="segment">{{ currentHour | number:'2.0-0' }}h</span> : 
+    <span class="segment">{{ currentMinute | number:'2.0-0' }}m</span> : 
+    <span class="segment">{{ currentSecond | number:'2.0-0' }}s</span>
+  </div>
+</div>

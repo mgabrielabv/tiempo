@@ -1,0 +1,46 @@
+<div class="clock-card">
+  <div class="tree-container" [style.background]="treeBackground">
+    <svg viewBox="0 0 260 260" width="260" height="260" class="tree-svg">
+      <rect *ngIf="season === 'winter'" x="0" y="240" width="260" height="20" fill="#e2e8f0" rx="3" />
+      
+      <g stroke="#37251b" stroke-linecap="round" fill="none">
+        <path d="M 130,240 Q 130,190 130,150" stroke-width="12" />
+        <path d="M 130,165 Q 110,135 80,120" stroke-width="7" />
+        <path d="M 90,125 Q 70,105 50,100" stroke-width="4" />
+        <path d="M 80,120 Q 80,95 90,80" stroke-width="3" />
+        <path d="M 130,155 Q 155,125 180,115" stroke-width="7" />
+        <path d="M 160,120 Q 185,100 200,85" stroke-width="4" />
+        <path d="M 180,115 Q 190,90 175,70" stroke-width="3" />
+        <path d="M 130,150 Q 130,110 120,90" stroke-width="6" />
+        <path d="M 125,100 Q 140,80 145,65" stroke-width="3" />
+        <path d="M 120,90 Q 105,75 110,55" stroke-width="3" />
+      </g>
+
+      <g>
+        <g *ngFor="let leaf of leaves; let i = index">
+          <path *ngIf="i < currentMinute"
+                [attr.d]="'M ' + leaf.x + ',' + leaf.y + ' C ' + (leaf.x - leaf.size) + ',' + (leaf.y - leaf.size*2) + ' ' + (leaf.x + leaf.size) + ',' + (leaf.y - leaf.size*2) + ' ' + leaf.x + ',' + leaf.y"
+                [attr.fill]="getLeafColor(i)"
+                [attr.transform]="'rotate(' + leaf.rotation + ',' + leaf.x + ',' + leaf.y + ')'"
+                class="leaf-element" />
+        </g>
+      </g>
+
+      <g *ngIf="currentMinute > 0">
+        <path [attr.d]="'M ' + fallingLeafX + ',' + fallingLeafY + ' C ' + (fallingLeafX - 4) + ',' + (fallingLeafY - 8) + ' ' + (fallingLeafX + 4) + ',' + (fallingLeafY - 8) + ' ' + fallingLeafX + ',' + fallingLeafY"
+              [attr.fill]="seasonLeafColor"
+              [attr.transform]="'rotate(' + fallingLeafRot + ',' + fallingLeafX + ',' + fallingLeafY + ')'" />
+      </g>
+    </svg>
+    
+    <div class="season-badge" [style.background]="badgeColor">
+      Estación: {{ seasonName }}
+    </div>
+  </div>
+
+  <div class="time-readout">
+    <span class="segment">{{ currentHour | number:'2.0-0' }}h</span> : 
+    <span class="segment">{{ currentMinute | number:'2.0-0' }}m</span> : 
+    <span class="segment">{{ currentSecond | number:'2.0-0' }}s</span>
+  </div>
+</div>
